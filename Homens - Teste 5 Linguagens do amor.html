@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questionário para Homens - As Cinco Linguagens - Curso One</title>
+    <style>
+        /* Estilos gerais para o corpo da página */
+        body {
+            font-family: 'Inter', sans-serif; /* Usando a fonte Inter */
+            background-color: #f0f2f5; /* Cor de fundo suave */
+            color: #333; /* Cor do texto principal */
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Alinha ao topo para formulários longos */
+            min-height: 100vh; /* Garante que o corpo ocupe toda a altura da viewport */
+        }
+        /* Container principal do formulário */
+        .container {
+            max-width: 800px;
+            width: 100%; /* Ocupa a largura total disponível */
+            margin: 20px auto;
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 12px; /* Cantos mais arredondados */
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1); /* Sombra mais pronunciada */
+            box-sizing: border-box; /* Inclui padding e borda na largura total */
+        }
+        /* Título do formulário */
+        h1 {
+            text-align: center;
+            color: #4a4a4a;
+            margin-bottom: 30px;
+            font-size: 2.2em; /* Tamanho maior para o título */
+        }
+        /* Estilo para cada bloco de pergunta */
+        .question {
+            margin-bottom: 25px;
+            border-bottom: 1px solid #e0e0e0; /* Linha divisória mais suave */
+            padding-bottom: 20px;
+        }
+        .question p {
+            font-weight: 600; /* Mais negrito para o texto da pergunta */
+            font-size: 1.15em; /* Tamanho da fonte da pergunta */
+            margin-bottom: 15px;
+            color: #555;
+        }
+        /* Estilos para as opções de resposta */
+        .options label {
+            display: block;
+            margin-bottom: 10px;
+            cursor: pointer;
+            padding: 12px 15px;
+            background: #f8f8f8;
+            border-radius: 8px; /* Cantos arredondados para as opções */
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+            display: flex; /* Para alinhar o rádio com o texto */
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); /* Sombra leve para cada opção */
+        }
+        .options label:hover {
+            background-color: #eef; /* Fundo azul claro ao passar o mouse */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Sombra mais intensa no hover */
+        }
+        .options input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.2); /* Aumenta o tamanho do radio button */
+            accent-color: #007BFF; /* Cor de destaque para o radio button */
+        }
+        /* Container para o botão de cálculo */
+        .button-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+        /* Estilo do botão de cálculo */
+        .calculate-button {
+            padding: 16px 35px;
+            font-size: 1.3em;
+            color: #fff;
+            background-color: #007BFF; /* Cor primária do botão */
+            border: none;
+            border-radius: 8px; /* Cantos arredondados */
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3); /* Sombra para o botão */
+        }
+        .calculate-button:hover {
+            background-color: #0056b3; /* Cor mais escura no hover */
+            transform: translateY(-2px); /* Efeito de "levantar" no hover */
+        }
+        .calculate-button:active {
+            transform: translateY(0); /* Efeito de "pressionar" no click */
+        }
+        /* Estilos para a seção de resultados */
+        .results {
+            margin-top: 40px;
+            padding: 25px;
+            background: #e6f2ff; /* Fundo azul claro para os resultados */
+            border-radius: 10px;
+            border: 1px solid #b3d9ff; /* Borda azul mais escura */
+            display: none; /* Escondido por padrão */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+        .results h2 {
+            text-align: center;
+            color: #007BFF;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        .results p {
+            font-size: 1.3em; /* Tamanho maior para os valores dos resultados */
+            margin: 12px 0;
+            display: flex;
+            justify-content: space-between; /* Espaça a letra e o número */
+            padding: 5px 0;
+            border-bottom: 1px dashed #cce0ff; /* Linha tracejada entre os resultados */
+        }
+        .results p:last-child {
+            border-bottom: none; /* Remove a borda da última linha */
+        }
+        .results strong {
+            font-size: 1.4em;
+            color: #004085; /* Cor mais escura para as letras dos resultados */
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 10px auto;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            .question p {
+                font-size: 1em;
+            }
+            .options label {
+                padding: 10px;
+            }
+            .calculate-button {
+                padding: 12px 25px;
+                font-size: 1.1em;
+            }
+            .results p {
+                font-size: 1.1em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 1.5em;
+            }
+            .question p {
+                font-size: 0.95em;
+            }
+            .options label {
+                font-size: 0.9em;
+            }
+            .calculate-button {
+                font-size: 1em;
+                padding: 10px 20px;
+            }
+            .results p {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Questionário para Homens</h1>
+        <form id="quizForm">
+            <!-- Pergunta 1 -->
+            <div class="question">
+                <p>1. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="A"> (A) Gostaria que minha noiva me enviasse e-mails ou torpedos apaixonados. </label>
+                    <label><input type="radio" name="q1" value="E"> (E) Gostaria de receber mais abraços de minha noiva. </label>
+                </div>
+            </div>
+            <!-- Pergunta 2 -->
+            <div class="question">
+                <p>2. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="B"> (B) Gostaria de passar mais tempo sozinho com minha noiva. </label>
+                    <label><input type="radio" name="q2" value="D"> (D) Vou gostar de fazer serviços de casa com minha futura esposa. </label>
+                </div>
+            </div>
+            <!-- Pergunta 3 -->
+            <div class="question">
+                <p>3. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="C"> (C) Receber presentes especiais de minha noiva é algo que me deixa feliz. </label>
+                    <label><input type="radio" name="q3" value="B"> (B) Uma das coisas de que mais vou gostar é viajar com minha futura esposa. </label>
+                </div>
+            </div>
+            <!-- Pergunta 4 -->
+            <div class="question">
+                <p>4. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="E"> (E) Gostaria que minha noiva me tocasse mais. </label>
+                    <label><input type="radio" name="q4" value="D"> (D) Fico feliz quando minha esposa me dá um presente que sei que custou caro. </label>
+                </div>
+            </div>
+            <!-- Pergunta 5 -->
+            <div class="question">
+                <p>5. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="E"> (E) Gostaria que minha noiva me abraçasse em público. </label>
+                    <label><input type="radio" name="q5" value="C"> (C) De vez em quando, gostaria de receber um presente surpresa de minha noiva. </label>
+                </div>
+            </div>
+            <!-- Pergunta 6 -->
+            <div class="question">
+                <p>6. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q6" value="B"> (B) Gosto de sair com minha noiva - mesmo que seja apenas uma ida ao supermercado! </label>
+                    <label><input type="radio" name="q6" value="E"> (E) Gosto de andar de mãos dadas com minha noiva. </label>
+                </div>
+            </div>
+            <!-- Pergunta 7 -->
+            <div class="question">
+                <p>7. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q7" value="C"> (C) Valorizo os presentes de minha noiva. </label>
+                    <label><input type="radio" name="q7" value="A"> (A) Adoraria ouvir minha noiva dizer "Amo você" com mais frequência. </label>
+                </div>
+            </div>
+            <!-- Pergunta 8 -->
+            <div class="question">
+                <p>8. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q8" value="E"> (E) Gostaria de abraçar mais minha noiva. </label>
+                    <label><input type="radio" name="q8" value="A"> (A) Gosto de ouvir a noiva elogiar minhas qualidades. </label>
+                </div>
+            </div>
+            <!-- Pergunta 9 -->
+            <div class="question">
+                <p>9. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q9" value="B"> (B) Gostaria de passar mais tempo junto de minha noiva. </label>
+                    <label><input type="radio" name="q9" value="C"> (C) Até mesmo o menor presente da minha noiva é importante para mim. </label>
+                </div>
+            </div>
+            <!-- Pergunta 10 -->
+            <div class="question">
+                <p>10. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q10" value="A"> (A) Adoraria ouvir minha noiva dizer: "Tenho orgulho de você". </label>
+                    <label><input type="radio" name="q10" value="D"> (D) Quanto minha minha me prepara uma bela refeição, sinto-me amado. </label>
+                </div>
+            </div>
+            <!-- Pergunta 11 -->
+            <div class="question">
+                <p>11. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q11" value="B"> (B) Gosto muito de fazer coisas com minha noiva, não importa o que seja. </label>
+                    <label><input type="radio" name="q11" value="A"> (A) Gostaria que minha noiva me dissesse mais palavras de apoio. </label>
+                </div>
+            </div>
+            <!-- Pergunta 12 -->
+            <div class="question">
+                <p>12. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q12" value="D"> (D) Coisas pequenas que minha noiva faz significam muito para mim. </label>
+                    <label><input type="radio" name="q12" value="E"> (E) Minha noiva e eu precisamos nos abraçar mais. </label>
+                </div>
+            </div>
+            <!-- Pergunta 13 -->
+            <div class="question">
+                <p>13. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q13" value="A"> (A) Gosto de ouvir minha noiva me dizer "Você é o máximo". </label>
+                    <label><input type="radio" name="q13" value="C"> (C) Receber um presente, por mais pequeno que seja, me faz sentir que sou especial. </label>
+                </div>
+            </div>
+            <!-- Pergunta 14 -->
+            <div class="question">
+                <p>14. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q14" value="B"> (B) Gostaria que minha noiva e eu passássemos mais tempo juntos. </label>
+                    <label><input type="radio" name="q14" value="E"> (E) Gostaria que minha noiva me fizesse afagos nas costas com mais frequência. </label>
+                </div>
+            </div>
+            <!-- Pergunta 15 -->
+            <div class="question">
+                <p>15. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q15" value="A"> (A) Gostaria que minha noiva ficasse mais feliz quando eu realizo alguma coisa. </label>
+                    <label><input type="radio" name="q15" value="D"> (D) Vou gostar se minha futura esposa me ajudar mais com as tarefas de casa. </label>
+                </div>
+            </div>
+            <!-- Pergunta 16 -->
+            <div class="question">
+                <p>16. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q16" value="E"> (E) Nunca me canso dos beijos de minha noiva. </label>
+                    <label><input type="radio" name="q16" value="B"> (B) Gostaria que minha noiva mostrasse mais interesse pelas coisas que gosto de lazer. </label>
+                </div>
+            </div>
+            <!-- Pergunta 17 -->
+            <div class="question">
+                <p>17. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q17" value="D"> (D) Fico feliz quando minha noiva se oferece para me ajudar. </label>
+                    <label><input type="radio" name="q17" value="C"> (C) Aprecio os presentes que minha noiva me dá. </label>
+                </div>
+            </div>
+            <!-- Pergunta 18 -->
+            <div class="question">
+                <p>18. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q18" value="A"> (A) Adoro quando minha noiva elogia minha aparência. </label>
+                    <label><input type="radio" name="q18" value="B"> (B) Gostaria que minha noiva não criticasse tanto minhas ideias. </label>
+                </div>
+            </div>
+            <!-- Pergunta 19 -->
+            <div class="question">
+                <p>19. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q19" value="E"> (E) Não consigo deixar de fazer carinho na minha noiva quando ela está por perto. </label>
+                    <label><input type="radio" name="q19" value="D"> (D) Gostaria que, de vez em quando, minha noiva me ajudasse com algumas tarefas. </label>
+                </div>
+            </div>
+            <!-- Pergunta 20 -->
+            <div class="question">
+                <p>20. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q20" value="D"> (D) Gostaria que minha noiva percebesse quando eu estivesse sobrecarregado e me ajudasse. </label>
+                    <label><input type="radio" name="q20" value="C"> (C) Gostaria que minha noiva pensasse mais em presentes para me dar. </label>
+                </div>
+            </div>
+            <!-- Pergunta 21 -->
+            <div class="question">
+                <p>21. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q21" value="B"> (B) Fico chateado quando minha noiva me interrompe. </label>
+                    <label><input type="radio" name="q21" value="D"> (D) Gosto que minha noiva se dedique a mim. </label>
+                </div>
+            </div>
+            <!-- Pergunta 22 -->
+            <div class="question">
+                <p>22. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q22" value="C"> (C) Estou ansioso para saber o que minha noiva vai me dar de aniversário. </label>
+                    <label><input type="radio" name="q22" value="A"> (A) Sei que minha noiva me ama, mas gostaria que ela dissesse isso com mais frequência. </label>
+                </div>
+            </div>
+            <!-- Pergunta 23 -->
+            <div class="question">
+                <p>23. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q23" value="C"> (C) Eu ficaria bem feliz se minha noiva me trouxesse um presente na volta de uma viagem. </label>
+                    <label><input type="radio" name="q23" value="D"> (D) Gostaria que minha noiva me ajudasse com alguma tarefa de casa que não aprecio. </label>
+                </div>
+            </div>
+            <!-- Pergunta 24 -->
+            <div class="question">
+                <p>24. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q24" value="B"> (B) Fico chateado quando minha noiva me interrompe. </label>
+                    <label><input type="radio" name="q24" value="C"> (C) Jamais me canso de receber presentes de minha noiva. </label>
+                </div>
+            </div>
+            <!-- Pergunta 25 -->
+            <div class="question">
+                <p>25. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q25" value="D"> (D) Gosto que minha noiva faça algo por mim. </label>
+                    <label><input type="radio" name="q25" value="B"> (B) Gosto de ter a atenção total de minha noiva. </label>
+                </div>
+            </div>
+            <!-- Pergunta 26 -->
+            <div class="question">
+                <p>26. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q26" value="E"> (E) Adoro ficar abraçado com minha noiva. </label>
+                    <label><input type="radio" name="q26" value="C"> (C) Gosto quando minha noiva traz pequenas coisas de que ela sabe que vou gostar. </label>
+                </div>
+            </div>
+            <!-- Pergunta 27 -->
+            <div class="question">
+                <p>27. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q27" value="A"> (A) Gostaria que minha noiva fosse mais incentivadora. </label>
+                    <label><input type="radio" name="q27" value="B"> (B) Gosto de ver filmes com minha noiva. </label>
+                </div>
+            </div>
+            <!-- Pergunta 28 -->
+            <div class="question">
+                <p>28. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q28" value="C"> (C) Se eu recebesse um presente de minha noiva, eu me sentiria querido. </label>
+                    <label><input type="radio" name="q28" value="E"> (E) Não consigo desgrudar de minha noiva. </label>
+                </div>
+            </div>
+            <!-- Pergunta 29 -->
+            <div class="question">
+                <p>29. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q29" value="D"> (D) Sinto-me amado quando minha noiva me ajuda em algo. </label>
+                    <label><input type="radio" name="q29" value="A"> (A) Gosto de ouvir minha noiva dizer palavras de encorajamento como: "Gosto de você". </label>
+                </div>
+            </div>
+            <!-- Pergunta 30 -->
+            <div class="question">
+                <p>30. Escolha a opção que mais se identifica:</p>
+                <div class="options">
+                    <label><input type="radio" name="q30" value="E"> (E) Adoro abraçar minha noiva depois de termos ficado longe por um tempo. </label>
+                    <label><input type="radio" name="q30" value="A"> (A) Quero ouvir minha noiva dizer que acredita em mim. </label>
+                </div>
+            </div>
+            
+            <!-- Botão para calcular os resultados -->
+            <div class="button-container">
+                <button type="button" class="calculate-button" onclick="calculateResults()">Calcular Pontuação</button>
+            </div>
+        </form>
+        <!-- Seção para exibir os resultados -->
+        <div id="results" class="results">
+            <h2>Resultados</h2>
+            <p><strong>A - Palavras de Afirmação:</strong> <span id="countA">0</span></p>
+            <p><strong>B - Tempo de Qualidade:</strong> <span id="countB">0</span></p>
+            <p><strong>C - Presentes:</strong> <span id="countC">0</span></p>
+            <p><strong>D - Atos de Serviço:</strong> <span id="countD">0</span></p>
+            <p><strong>E - Toque físico:</strong> <span id="countE">0</span></p>
+        </div>
+    </div>
+    
+    <script>
+        // Função para calcular os resultados do questionário
+        function calculateResults() {
+            // Objeto para armazenar as contagens de cada letra
+            let counts = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+            const form = document.getElementById('quizForm');
+            const questions = 30; // Total de perguntas
+
+            // Itera sobre cada pergunta para obter a resposta selecionada
+            for (let i = 1; i <= questions; i++) {
+                // Encontra o radio button selecionado para a pergunta atual
+                const selectedOption = form.querySelector(`input[name="q${i}"]:checked`);
+                if (selectedOption) {
+                    // Obtém o valor (letra) da opção selecionada
+                    const value = selectedOption.value;
+                    // Incrementa o contador para a letra correspondente
+                    if (counts.hasOwnProperty(value)) {
+                        counts[value]++;
+                    }
+                }
+            }
+
+            // Atualiza os elementos HTML com os resultados calculados
+            document.getElementById('countA').innerText = counts.A;
+            document.getElementById('countB').innerText = counts.B;
+            document.getElementById('countC').innerText = counts.C;
+            document.getElementById('countD').innerText = counts.D;
+            document.getElementById('countE').innerText = counts.E;
+            
+            // Torna a seção de resultados visível
+            document.getElementById('results').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
